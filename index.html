@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            justify-content: center;
+            align-content: center;
+            height: 100vh;
+            margin-left: 400px;
+        }
+        .parent{
+            width: 400px;
+            height: 450px;
+            background-color: aqua;
+            border: 2px solid black;
+        }
+
+        #display{
+            width: 320px;
+            text-align: right;
+            height: 30px;
+            font-size: 23px;
+            color: red;
+            border: 2px solid red;
+
+            margin: 30px;
+
+        }
+
+        button {
+            width: 70px;
+            height: 30px;
+            margin: 10px 10px 10px 35px;
+            cursor: pointer;
+         }
+         button:hover {
+            background-color: #e1e1e1;
+         }
+        
+
+    </style>
+
+</head>
+<body>
+    <div class="parent">
+        <div id="display" >0</div>
+        <button onclick="clearDisplay(clearDisplay)">C</button>
+        <button onclick="clearLastElement()">X</button>
+        <button onclick="appendDecimal()">.</button>
+        <button onclick="calculateResult()">=</button>
+        <button onclick="appendOperator('+')">+</button>
+        <button onclick="appendOperator('-')">-</button>
+        <button onclick="appendOperator('*')">*</button>
+        <button onclick="appendOperator('/')">/</button>
+        <button onclick="appendOperator('%')">%</button>
+        <button onclick="appendToDisplay('0')">0</button>
+        <button onclick="appendToDisplay('1')">1</button>
+        <button onclick="appendToDisplay('2')">2</button>
+        <button onclick="appendToDisplay('3')">3</button>
+        <button onclick="appendToDisplay('4')">4</button>
+        <button onclick="appendToDisplay('5')">5</button>
+        <button onclick="appendToDisplay('6')">6</button>
+        <button onclick="appendToDisplay('7')">7</button>
+        <button onclick="appendToDisplay('8')">8</button>
+        <button onclick="appendToDisplay('9')">9</button>
+    </div>
+
+
+    <script>
+
+        // const display = document.getElementById("display").value.trim();
+
+        // function appendNumber(number) {
+        //  display.textContent = number
+        // }
+
+        //  function appendOperator(operator) {
+        //  display.textContent = operator
+        // }
+        // const display = document.getElementById("display").value.trim();
+        let currentDisplay ="";
+        let resultDisplay = false;
+        function appendToDisplay(value) {
+            if (currentDisplay ==="0" || resultDisplay){
+                currentDisplay = value;  
+            } else {
+                currentDisplay += value;
+            }
+            resultDisplay = false;
+            updateDisplay();
+        }
+        function updateDisplay() {
+            const displayElement = document.getElementById("display");
+            displayElement.textContent = currentDisplay;
+        }
+        function calculateResult() {
+            try {
+                const result = eval(currentDisplay);
+                currentDisplay += "\n=" + result.toString();
+                updateDisplay();
+            } catch (error) {
+                currentDisplay += "\nError";
+                updateDisplay();
+            }
+            resultDisplay = true;
+        }
+        function clearLastElement(){
+            currentDisplay = currentDisplay.slice(0,-1);
+            if (currentDisplay ==="") {
+                currentDisplay = "0";
+            }
+            updateDisplay();
+        }
+        function clearDisplay() {
+            currentDisplay ="0";
+            resultDisplay = false;
+            updateDisplay();
+        }
+
+        function appendOperator(operator){
+            if(currentDisplay === '') return;
+            if(/[+\-*/%]$/.test(currentDisplay)){
+                currentDisplay = currentDisplay.slice(0 , -1)
+            }
+            currentDisplay +=operator
+            resultDisplay = false
+            updateDisplay()
+        }
+
+        function appendDecimal(){
+            const parts = currentDisplay.split(/[\+\-\*/%]/)
+
+            const last = parts[parts.length - 1]
+            if(!last.includes('.')) {
+                currentDisplay += '.';
+                updateDisplay();
+            }
+        }
+
+    </script>
+
+</body>
+</html>
